@@ -1,0 +1,659 @@
+
+/* =================================
+   CONFIGURACIÓN GENERAL
+================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: linear-gradient(
+        180deg,
+        #f8d9e9,
+        #f3dff2,
+        #fce4ed,
+        #f5d9ed
+    );
+    color: #765365;
+    font-family: 'Poppins', sans-serif;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+
+/* =================================
+   PORTADA PRINCIPAL
+================================= */
+
+.hero {
+    min-height: 650px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 0 0 35px 35px;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(91, 35, 65, .20),
+            rgba(255, 221, 238, .25)
+        ),
+        url("fotos/portada.png.png");
+
+    background-size: cover;
+    background-position: center;
+}
+
+nav {
+    height: 78px;
+    max-width: 1180px;
+    margin: auto;
+    padding: 0 28px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    position: relative;
+    z-index: 2;
+}
+
+.brand {
+    font: 32px 'Great Vibes', cursive;
+    color: #fff;
+    text-shadow: 0 2px 10px #71364e;
+}
+
+.brand span {
+    color: #ffe1ef;
+}
+
+.links {
+    display: flex;
+    gap: 30px;
+
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+
+    color: white;
+    text-shadow: 0 2px 8px #66304b;
+}
+
+.links a {
+    transition: .3s;
+}
+
+.links a:hover {
+    color: #ffc4e0;
+}
+
+.menu {
+    display: none;
+}
+
+.hero-content {
+    text-align: center;
+    padding: 90px 20px 120px;
+    max-width: 850px;
+    margin: auto;
+
+    position: relative;
+    z-index: 1;
+}
+
+.hero-content small {
+    font-size: 12px;
+    letter-spacing: 4px;
+    color: white;
+    text-shadow: 0 2px 8px #71364e;
+}
+
+.hero h1 {
+    font: clamp(78px, 13vw, 150px)/.95 'Great Vibes', cursive;
+    color: #fff;
+    text-shadow: 0 4px 18px #71364e;
+    margin: 25px 0 12px;
+}
+
+.hero h1 em {
+    color: #ffe0ef;
+}
+
+.hero-content p {
+    font: 18px/1.9 'Playfair Display', serif;
+    color: white;
+    text-shadow: 0 2px 8px #71364e;
+}
+
+.pill {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 15px 28px;
+
+    border: 1px solid #fff;
+    border-radius: 30px;
+
+    background: linear-gradient(
+        120deg,
+        #ed79ad,
+        #c47bd1
+    );
+
+    color: white;
+    font-size: 12px;
+
+    box-shadow: 0 8px 25px #71364e55;
+    transition: .3s;
+}
+
+.pill:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px #71364e77;
+}
+
+
+/* =================================
+   DECORACIONES
+================================= */
+
+.dec {
+    position: absolute;
+    color: white;
+    font-size: 32px;
+    text-shadow: 0 2px 8px #bd6894;
+}
+
+.d1 {
+    top: 25%;
+    left: 12%;
+}
+
+.d2 {
+    top: 35%;
+    right: 14%;
+    font-size: 42px;
+}
+
+.d3 {
+    bottom: 17%;
+    left: 20%;
+}
+
+.d4 {
+    bottom: 20%;
+    right: 11%;
+}
+
+
+/* =================================
+   INTRODUCCIÓN
+================================= */
+
+.intro {
+    text-align: center;
+    padding: 85px 20px 55px;
+    max-width: 760px;
+    margin: auto;
+}
+
+.intro small,
+.heading small {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #bd6894;
+}
+
+.intro h2,
+.heading h2 {
+    font: clamp(30px, 5vw, 43px) 'Playfair Display', serif;
+    font-weight: 400;
+    color: #88506f;
+    margin: 14px 0;
+}
+
+.intro h2 i,
+.heading h2 i {
+    font: 1.25em 'Great Vibes', cursive;
+    color: #cf639c;
+}
+
+.intro p {
+    font-size: 13px;
+    line-height: 2;
+    color: #987b88;
+}
+
+.ornament {
+    color: #d49bb2;
+    margin-top: 24px;
+}
+
+
+/* =================================
+   GALERÍA DE FOTOGRAFÍAS
+================================= */
+
+.gallery {
+    max-width: 1160px;
+    margin: auto;
+    padding: 30px 28px 70px;
+}
+
+.heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 25px;
+}
+
+.heading h2 {
+    margin-bottom: 0;
+}
+
+.heading p {
+    font: italic 13px 'Playfair Display', serif;
+    color: #b28b9d;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: 210px;
+    gap: 10px;
+}
+
+.photo {
+    position: relative;
+    border: 0;
+    padding: 0;
+    overflow: hidden;
+
+    border-radius: 18px;
+    background: #f3dce5;
+
+    cursor: pointer;
+    min-width: 0;
+}
+
+.photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: .6s;
+}
+
+.photo:after {
+    content: '';
+    position: absolute;
+    inset: 35% 0 0;
+
+    background: linear-gradient(
+        transparent,
+        #452b3b88
+    );
+}
+
+.photo span {
+    position: absolute;
+    z-index: 1;
+
+    bottom: 16px;
+    left: 17px;
+
+    color: white;
+    font: italic 16px 'Playfair Display', serif;
+
+    opacity: 0;
+    transition: .3s;
+}
+
+.photo:hover img {
+    transform: scale(1.07);
+}
+
+.photo:hover span {
+    opacity: 1;
+}
+
+.hint {
+    text-align: center;
+    font-size: 10px;
+    color: #b18a9c;
+    margin-top: 18px;
+}
+
+
+/* =================================
+   PORTADA FINAL INSPIRADORA
+================================= */
+
+.closing {
+    min-height: 650px;
+    margin: 15px 20px 75px;
+    padding: 70px 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+    overflow: hidden;
+
+    border-radius: 30px;
+
+    background:
+        linear-gradient(
+            rgba(65, 28, 53, .42),
+            rgba(65, 28, 53, .58)
+        ),
+        url("fotos/final.png.png");
+
+    background-size: cover;
+    background-position: center;
+}
+
+.closing-content {
+    width: 100%;
+    max-width: 750px;
+    padding: 45px 35px;
+
+    text-align: center;
+
+    background: rgba(255, 239, 248, .83);
+    border: 1px solid rgba(255, 255, 255, .75);
+    border-radius: 25px;
+
+    box-shadow: 0 15px 45px #391d302e;
+    backdrop-filter: blur(5px);
+}
+
+.closing-content small {
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: #b56b91;
+}
+
+.closing h2 {
+    font: clamp(32px, 6vw, 48px)/1.3 'Playfair Display', serif;
+    font-weight: 400;
+    color: #88506f;
+    margin: 20px 0;
+}
+
+.closing h2 i {
+    font: 1.2em 'Great Vibes', cursive;
+    color: #cf639c;
+}
+
+.closing .closing-message {
+    max-width: 590px;
+    margin: 20px auto;
+
+    font: 17px/2 'Playfair Display', serif;
+    color: #89677b;
+}
+
+.closing .closing-thanks {
+    font-size: 12px;
+    line-height: 2;
+    color: #a17b90;
+    margin-top: 25px;
+}
+
+.closing .signature {
+    display: block;
+    margin-top: 30px;
+
+    font: 55px 'Great Vibes', cursive;
+    color: #bd6393;
+}
+
+.closing .signature-line {
+    display: block;
+    margin-top: 5px;
+
+    color: #c88baa;
+    font-size: 19px;
+}
+
+.closing a {
+    display: inline-block;
+    margin-top: 28px;
+    padding: 12px 25px;
+
+    border: 1px solid #cf8eae;
+    border-radius: 30px;
+
+    color: #a85d84;
+    font-size: 10px;
+    letter-spacing: 2px;
+
+    transition: .3s;
+}
+
+.closing a:hover {
+    background: #d78caf;
+    color: white;
+    transform: translateY(-3px);
+}
+
+
+/* =================================
+   PIE DE PÁGINA
+================================= */
+
+footer {
+    display: flex;
+    justify-content: space-between;
+
+    padding: 22px max(28px, calc((100% - 1100px)/2));
+
+    background: linear-gradient(
+        100deg,
+        #edc6dc,
+        #e5c9ef
+    );
+
+    color: #875a75;
+    font-size: 10px;
+}
+
+footer strong {
+    font: 22px 'Great Vibes';
+    color: #a94f80;
+}
+
+
+/* =================================
+   VISOR DE FOTOGRAFÍAS
+================================= */
+
+.viewer {
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+
+    background: #2d1b29ed;
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    padding: 50px 65px;
+}
+
+.viewer.open {
+    display: flex;
+}
+
+.viewer figure {
+    margin: 0;
+    text-align: center;
+    max-width: 85vw;
+}
+
+.viewer img {
+    max-width: 100%;
+    max-height: 75vh;
+    object-fit: contain;
+    border-radius: 12px;
+}
+
+.viewer figcaption {
+    color: white;
+    margin-top: 13px;
+}
+
+.viewer button {
+    position: absolute;
+    border: 0;
+
+    background: #fff2;
+    color: white;
+
+    border-radius: 50%;
+    width: 42px;
+    height: 42px;
+
+    font-size: 30px;
+    cursor: pointer;
+}
+
+.close {
+    top: 22px;
+    right: 25px;
+}
+
+.prev {
+    left: 20px;
+}
+
+.next {
+    right: 20px;
+}
+
+
+/* =================================
+   DISEÑO PARA CELULARES
+================================= */
+
+@media(max-width: 700px) {
+
+    .hero {
+        min-height: 540px;
+        background-position: center;
+    }
+
+    nav {
+        height: 68px;
+        padding: 0 20px;
+    }
+
+    .menu {
+        display: block;
+
+        background: #ffffff55;
+        color: #8e416d;
+
+        border: 0;
+        border-radius: 10px;
+
+        padding: 8px 12px;
+        font-size: 22px;
+
+        cursor: pointer;
+    }
+
+    .links {
+        display: none;
+
+        position: absolute;
+        right: 18px;
+        top: 58px;
+
+        flex-direction: column;
+
+        background: #f9e3ef;
+        color: #88506f;
+
+        padding: 20px 24px;
+        border-radius: 15px;
+
+        text-shadow: none;
+        box-shadow: 0 8px 25px #71364e22;
+    }
+
+    .links.show {
+        display: flex;
+    }
+
+    .hero-content {
+        padding-top: 90px;
+    }
+
+    .hero h1 {
+        font-size: 95px;
+    }
+
+    .intro {
+        padding-top: 62px;
+    }
+
+    .gallery {
+        padding: 20px 14px 55px;
+    }
+
+    .heading {
+        display: block;
+    }
+
+    .grid {
+        grid-template-columns: 1fr 1fr;
+        grid-auto-rows: 180px;
+        gap: 8px;
+    }
+
+    .photo span {
+        opacity: 1;
+        font-size: 12px;
+    }
+
+    .closing {
+        min-height: 600px;
+        margin: 10px 12px 50px;
+        padding: 35px 14px;
+        background-position: center;
+    }
+
+    .closing-content {
+        padding: 35px 20px;
+    }
+
+    .closing .closing-message {
+        font-size: 15px;
+    }
+
+    .closing .signature {
+        font-size: 48px;
+    }
+
+    footer {
+        padding: 20px;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .viewer {
+        padding: 55px 10px;
+    }
+}
