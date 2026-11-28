@@ -928,3 +928,85 @@ footer strong {
         background-repeat: no-repeat;
     }
 }
+
+
+/* =================================
+   TOQUE DE CUENTO DE HADAS
+   Destellos, pétalos y mariposas
+================================= */
+
+.fairy-effects {
+    position: fixed;
+    inset: 0;
+    z-index: 8;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.fairy-particle {
+    position: absolute;
+    left: var(--x);
+    bottom: -45px;
+    color: var(--tone);
+    font-size: var(--size);
+    opacity: 0;
+    filter: drop-shadow(0 0 7px rgba(255,255,255,.9));
+    animation: fairyFloat var(--duration) linear forwards;
+    will-change: transform, opacity;
+}
+
+.fairy-particle.butterfly {
+    animation-name: butterflyFloat;
+}
+
+@keyframes fairyFloat {
+    0% { transform: translate3d(0, 0, 0) rotate(0deg) scale(.7); opacity: 0; }
+    12% { opacity: .78; }
+    82% { opacity: .65; }
+    100% { transform: translate3d(var(--drift), -115vh, 0) rotate(var(--spin)) scale(1.15); opacity: 0; }
+}
+
+@keyframes butterflyFloat {
+    0% { transform: translate3d(0, 0, 0) rotate(-12deg) scale(.75); opacity: 0; }
+    15% { opacity: .88; }
+    50% { transform: translate3d(calc(var(--drift) * -.45), -55vh, 0) rotate(14deg) scale(1); }
+    100% { transform: translate3d(var(--drift), -115vh, 0) rotate(-10deg) scale(.85); opacity: 0; }
+}
+
+/* Brillo delicado en títulos y detalles */
+.intro h2,
+.heading h2,
+.closing h2 {
+    text-shadow: 0 3px 18px rgba(213, 139, 180, .16);
+}
+
+.ornament {
+    text-shadow: 0 0 12px rgba(255, 255, 255, .9);
+    animation: ornamentGlow 3.5s ease-in-out infinite;
+}
+
+@keyframes ornamentGlow {
+    0%, 100% { opacity: .72; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.06); }
+}
+
+.carousel-container {
+    border: 1px solid rgba(255,255,255,.72);
+}
+
+.carousel-container .item {
+    box-shadow: 0 18px 38px rgba(70,38,60,.42), 0 0 0 1px rgba(255,255,255,.28);
+}
+
+.closing-content {
+    box-shadow: 0 15px 45px #391d302e, 0 0 35px rgba(255,225,241,.45);
+}
+
+@media (max-width: 700px) {
+    .fairy-particle { font-size: calc(var(--size) * .82); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fairy-particle { display: none !important; animation: none !important; }
+    .ornament { animation: none; }
+}
