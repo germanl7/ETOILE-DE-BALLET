@@ -657,3 +657,193 @@ footer strong {
         padding: 55px 10px;
     }
 }
+
+
+/* =================================
+   AJUSTES RESPONSIVE PARA CELULARES
+   ================================= */
+
+@media (max-width: 700px) {
+    body {
+        overflow-x: hidden;
+    }
+
+    .hero {
+        min-height: 0;
+        height: clamp(300px, 62svh, 470px);
+        border-radius: 0 0 24px 24px;
+        background-size: cover;
+        background-position: center center;
+    }
+
+    nav {
+        width: 100%;
+        height: 64px;
+        padding: 0 16px;
+    }
+
+    .menu {
+        min-width: 44px;
+        min-height: 44px;
+        display: grid;
+        place-items: center;
+    }
+
+    .links {
+        z-index: 10;
+        min-width: 180px;
+        gap: 18px;
+        right: 14px;
+        top: 58px;
+        padding: 18px 20px;
+        border: 1px solid #ffffffaa;
+    }
+
+    .links a {
+        padding: 5px 0;
+    }
+
+    .intro {
+        padding: 52px 22px 35px;
+    }
+
+    .intro h2,
+    .heading h2 {
+        line-height: 1.25;
+    }
+
+    .intro p {
+        max-width: 520px;
+        margin: 0 auto;
+        font-size: 13px;
+    }
+
+    .gallery {
+        width: 100%;
+        padding: 18px 14px 48px;
+    }
+
+    .heading {
+        margin-bottom: 18px;
+    }
+
+    .heading p {
+        margin: 8px 0 0;
+    }
+
+    .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-rows: clamp(145px, 43vw, 205px);
+        gap: 9px;
+    }
+
+    .photo {
+        border-radius: 13px;
+    }
+
+    .photo span {
+        left: 10px;
+        right: 8px;
+        bottom: 10px;
+        font-size: 12px;
+        text-align: left;
+    }
+
+    .closing {
+        min-height: 0;
+        margin: 8px 10px 38px;
+        padding: 35px 12px;
+        border-radius: 22px;
+    }
+
+    .closing-content {
+        padding: 30px 18px;
+        border-radius: 19px;
+    }
+
+    .closing-content small {
+        letter-spacing: 2px;
+        line-height: 1.8;
+    }
+
+    .closing h2 {
+        font-size: clamp(29px, 8vw, 40px);
+        line-height: 1.2;
+    }
+
+    .closing .closing-message {
+        font-size: 15px;
+        line-height: 1.8;
+    }
+
+    .closing .closing-thanks {
+        line-height: 1.8;
+    }
+
+    footer {
+        justify-content: center;
+        text-align: center;
+        padding: 18px 14px;
+        gap: 7px 18px;
+    }
+
+    footer span,
+    footer strong {
+        width: 100%;
+    }
+
+    .viewer {
+        padding: 58px 12px 30px;
+    }
+
+    .viewer figure {
+        max-width: 100%;
+        width: 100%;
+    }
+
+    .viewer img {
+        max-width: 100%;
+        max-height: 72svh;
+    }
+
+    .viewer button {
+        width: 40px;
+        height: 40px;
+    }
+
+    .close {
+        top: 12px;
+        right: 12px;
+    }
+
+    .prev {
+        left: 8px;
+    }
+
+    .next {
+        right: 8px;
+    }
+}
+
+@media (max-width: 380px) {
+    .hero {
+        height: 290px;
+    }
+
+    .brand {
+        font-size: 28px;
+    }
+
+    .grid {
+        grid-auto-rows: 145px;
+        gap: 7px;
+    }
+
+    .photo span {
+        font-size: 11px;
+    }
+
+    .closing-content {
+        padding: 26px 14px;
+    }
+}
