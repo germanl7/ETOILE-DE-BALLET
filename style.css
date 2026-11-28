@@ -874,3 +874,40 @@ footer strong {
         background-position: center center;
     }
 }
+
+
+/* CARRUSEL ETOILE DE BALLET */
+.carousel-container{position:relative;width:100%;height:520px;overflow:hidden;border-radius:26px;background:linear-gradient(135deg,#f7dce9,#ead8f1);box-shadow:0 22px 55px #8c547322}
+.carousel-container .slide{position:relative;width:100%;height:100%}
+.carousel-container .item{width:185px;height:245px;position:absolute;top:50%;left:0;transform:translateY(-50%);border-radius:20px;box-shadow:0 18px 38px #46263c55;background-position:center;background-size:cover;background-repeat:no-repeat;overflow:hidden;transition:all .55s ease}
+.carousel-container .item:nth-child(1),.carousel-container .item:nth-child(2){top:0;left:0;transform:translate(0,0);width:100%;height:100%;border-radius:26px}
+.carousel-container .item:nth-child(1)::after,.carousel-container .item:nth-child(2)::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(48,24,42,.68),rgba(48,24,42,.08) 75%)}
+.carousel-container .item:nth-child(3){left:59%}
+.carousel-container .item:nth-child(4){left:calc(59% + 205px)}
+.carousel-container .item:nth-child(5){left:calc(59% + 410px)}
+.carousel-container .item:nth-child(n + 6){left:calc(59% + 615px);opacity:0;pointer-events:none}
+.carousel-container .item .content{position:absolute;z-index:1;top:50%;left:clamp(24px,8vw,95px);width:min(390px,42%);color:#fff;transform:translateY(-50%);font-family:'Playfair Display',serif;display:none}
+.carousel-container .item:nth-child(2) .content{display:block}
+.carousel-container .content .name{font:clamp(30px,4.5vw,52px)/1.15 'Great Vibes',cursive;color:#ffe5f1;text-shadow:0 3px 18px #35182c88;opacity:0;animation:etoileAppear .8s ease .1s forwards}
+.carousel-container .content .des{margin-top:14px;max-width:350px;font:15px/1.9 'Playfair Display',serif;color:#fff7fb;text-shadow:0 2px 8px #35182c99;opacity:0;animation:etoileAppear .8s ease .25s forwards}
+@keyframes etoileAppear{from{opacity:0;transform:translateY(28px);filter:blur(10px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+.carousel-controls{position:absolute;z-index:3;left:0;right:0;bottom:22px;display:flex;justify-content:center;gap:14px;pointer-events:none}
+.carousel-controls button{pointer-events:auto;width:46px;height:46px;border:1px solid #fff;border-radius:50%;background:rgba(255,239,248,.9);color:#a6537e;font-size:27px;line-height:1;cursor:pointer;box-shadow:0 5px 18px #48243c33;transition:.25s ease}
+.carousel-controls button:hover{background:#fff;color:#c15d91;transform:scale(1.09)}
+.carousel-controls button:focus-visible{outline:3px solid #c76c9b;outline-offset:3px}
+@media(max-width:700px){
+.carousel-container{height:clamp(420px,115vw,510px);border-radius:20px}
+.carousel-container .item{width:125px;height:175px;border-radius:16px}
+.carousel-container .item:nth-child(1),.carousel-container .item:nth-child(2){border-radius:20px}
+.carousel-container .item:nth-child(3){left:62%;top:12px;transform:none}
+.carousel-container .item:nth-child(4){left:calc(62% + 135px);top:12px;transform:none}
+.carousel-container .item:nth-child(5){left:calc(62% + 270px);top:12px;transform:none}
+.carousel-container .item:nth-child(n + 6){left:calc(62% + 405px);top:12px;transform:none}
+.carousel-container .item:nth-child(1)::after,.carousel-container .item:nth-child(2)::after{background:linear-gradient(0deg,rgba(48,24,42,.72),rgba(48,24,42,.04) 80%)}
+.carousel-container .item .content{top:auto;bottom:85px;left:22px;width:calc(100% - 44px);transform:none}
+.carousel-container .content .name{font-size:clamp(34px,10vw,46px)}
+.carousel-container .content .des{max-width:290px;font-size:13px;line-height:1.7}
+.carousel-controls{bottom:18px}
+.carousel-controls button{width:43px;height:43px}
+}
+@media(prefers-reduced-motion:reduce){.carousel-container .item,.carousel-controls button{transition:none}.carousel-container .content .name,.carousel-container .content .des{animation:none;opacity:1}}
