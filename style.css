@@ -849,26 +849,28 @@ footer strong {
 }
 
 
-/* PORTADA LIMPIA EN CELULARES */
+/* PORTADA COMPLETA EN CELULARES */
 @media (max-width: 700px) {
-    /* Oculta el menú que se veía encima de la fotografía */
-    .hero nav {
+    /* Oculta el menú y los adornos para dejar libre la fotografía */
+    .hero nav,
+    .hero .dec {
         display: none !important;
     }
 
-    /* La fotografía queda limpia, sin textos ni botones encima */
     .hero {
-        height: clamp(280px, 58svh, 430px);
         min-height: 0;
-        background-size: cover;
+        height: clamp(250px, 48svh, 390px);
+        background-size: contain;
         background-position: center center;
         background-repeat: no-repeat;
+        background-color: #f8d9e9;
     }
 }
 
 @media (max-width: 380px) {
     .hero {
-        height: 270px;
+        height: 260px;
+        background-size: contain;
         background-position: center center;
     }
 }
