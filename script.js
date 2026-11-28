@@ -45,3 +45,54 @@ document.addEventListener('pointerdown', event => {
     document.body.appendChild(symbol);
     setTimeout(() => symbol.remove(), 2800);
 });
+
+
+// ================================================
+// AMBIENTE DE CUENTO DE HADAS: PETALOS Y MARIPOSAS
+// ================================================
+(() => {
+    const layer = document.querySelector('.fairy-effects');
+    if (!layer || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const symbols = [
+        { icon: '✿', tone: '#f4a9c8', kind: 'petal' },
+        { icon: '❀', tone: '#fff0f7', kind: 'petal' },
+        { icon: '✧', tone: '#fff7d6', kind: 'sparkle' },
+        { icon: '🦋', tone: '#d9b5ed', kind: 'butterfly' },
+        { icon: '♡', tone: '#efb4d0', kind: 'sparkle' }
+    ];
+
+    let activeParticles = 0;
+    const maxParticles = window.innerWidth < 700 ? 7 : 11;
+
+    function createFairyParticle() {
+        if (activeParticles >= maxParticles || document.hidden) return;
+
+        const chosen = symbols[Math.floor(Math.random() * symbols.length)];
+        const particle = document.createElement('span');
+        const duration = 11 + Math.random() * 9;
+
+        particle.className = 'fairy-particle' + (chosen.kind === 'butterfly' ? ' butterfly' : '');
+        particle.textContent = chosen.icon;
+        particle.setAttribute('aria-hidden', 'true');
+        particle.style.setProperty('--x', (4 + Math.random() * 92) + 'vw');
+        particle.style.setProperty('--tone', chosen.tone);
+        particle.style.setProperty('--size', (14 + Math.random() * 15) + 'px');
+        particle.style.setProperty('--duration', duration + 's');
+        particle.style.setProperty('--drift', (-65 + Math.random() * 130) + 'px');
+        particle.style.setProperty('--spin', (-100 + Math.random() * 200) + 'deg');
+
+        layer.appendChild(particle);
+        activeParticles++;
+
+        particle.addEventListener('animationend', () => {
+            particle.remove();
+            activeParticles = Math.max(0, activeParticles - 1);
+        }, { once: true });
+    }
+
+    for (let i = 0; i < 4; i++) {
+        window.setTimeout(createFairyParticle, i * 1100);
+    }
+    window.setInterval(createFairyParticle, 2100);
+})();
