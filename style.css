@@ -911,3 +911,20 @@ footer strong {
 .carousel-controls button{width:43px;height:43px}
 }
 @media(prefers-reduced-motion:reduce){.carousel-container .item,.carousel-controls button{transition:none}.carousel-container .content .name,.carousel-container .content .des{animation:none;opacity:1}}
+
+
+/* FOTOGRAFIAS COMPLETAS: EVITAR RECORTES EN EL CARRUSEL */
+.carousel-container .item {
+    background-size: contain;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-color: #f5e3ed;
+}
+
+@media (max-width: 700px) {
+    .carousel-container .item {
+        background-size: contain;
+        background-position: center center;
+        background-repeat: no-repeat;
+    }
+}
