@@ -847,3 +847,28 @@ footer strong {
         padding: 26px 14px;
     }
 }
+
+
+/* PORTADA LIMPIA EN CELULARES */
+@media (max-width: 700px) {
+    /* Oculta el menú que se veía encima de la fotografía */
+    .hero nav {
+        display: none !important;
+    }
+
+    /* La fotografía queda limpia, sin textos ni botones encima */
+    .hero {
+        height: clamp(280px, 58svh, 430px);
+        min-height: 0;
+        background-size: cover;
+        background-position: center center;
+        background-repeat: no-repeat;
+    }
+}
+
+@media (max-width: 380px) {
+    .hero {
+        height: 270px;
+        background-position: center center;
+    }
+}
